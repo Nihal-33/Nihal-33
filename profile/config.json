@@ -1,0 +1,105 @@
+{
+  "username": "Nihal-33",
+  "shortName": "NIHAL",
+  "role": "Full stack developer",
+  "location": "Vadodara, Gujarat, India",
+  "portfolio": "https://nihal-portfolio.vercel.app",
+  "avatar": "profile/avatar.jpg",
+  "photoMode": "simple",
+  "about": [
+    {
+      "message": "building full-stack web apps with React & Node.js",
+      "date": "today"
+    },
+    {
+      "message": "exploring system design, TypeScript & cloud infra",
+      "date": "this week"
+    },
+    {
+      "message": "shipped responsive UIs and REST APIs end to end",
+      "date": "last month"
+    },
+    {
+      "message": "init: started full-stack development journey",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Express", "icon": "express" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub", "icon": "github" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "Vercel", "icon": "vercel" }
+  ],
+  "projects": [
+    {
+      "name": "doctor-appointment-portal",
+      "url": "https://doctor-appointment-booking-portal.vercel.app/",
+      "description": "Sangita Hospital portal with specialist discovery, appointment booking, and 24/7 care.",
+      "language": "JavaScript",
+      "languageColor": "#F1E05A",
+      "tags": ["React", "Vite", "Healthcare"]
+    },
+    {
+      "name": "patanjali-billing-pos",
+      "url": "https://patanjali-billing-software.vercel.app/",
+      "description": "Ayush Arogya Kendra inventory management and POS billing terminal for store ops.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["Next.js", "POS", "Billing"]
+    },
+    {
+      "name": "virelith-edu",
+      "url": "https://virelith-edu.vercel.app/",
+      "description": "Tech learning platform with 8 courses, coding challenges, live sandbox, and QR certs.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["Next.js", "EdTech", "Sandbox"]
+    },
+    {
+      "name": "nihal-portfolio",
+      "url": "https://nihal-portfolio.vercel.app",
+      "description": "Personal developer portfolio showcasing full-stack projects, skills, and links.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["Next.js", "Tailwind", "Vercel"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "handle": "nihal-portfolio.vercel.app",
+      "url": "https://nihal-portfolio.vercel.app",
+      "icon": "portfolio"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@Nihal-33",
+      "url": "https://github.com/Nihal-33",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "in/nihal-jaiswal",
+      "url": "https://www.linkedin.com/in/nihal-jaiswal-0134573a8/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "nihaljaiswal397@gmail.com",
+      "url": "mailto:nihaljaiswal397@gmail.com",
+      "icon": "email"
+    }
+  ]
+}

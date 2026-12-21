@@ -1,7 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "echo Skipping install for pre-rendered static cards",
-  "buildCommand": "echo Using pre-rendered static cards",
-  "outputDirectory": "."
-}

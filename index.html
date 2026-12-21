@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NIHAL — Interactive GitHub Profile</title>
+  <style>
+    :root {
+      --page-bg: #0D1117;
+      --surface-bg: #161B22;
+      --surface-border: #30363D;
+      --text-primary: #E6EDF3;
+      --text-muted: #8B949E;
+      --btn-bg: #21262D;
+      --btn-hover: #30363D;
+      --accent: #E1141A;
+    }
+    html[data-theme="light"] {
+      --page-bg: #F6F8FA;
+      --surface-bg: #FFFFFF;
+      --surface-border: #D0D7DE;
+      --text-primary: #1F2328;
+      --text-muted: #656D76;
+      --btn-bg: #F3F4F6;
+      --btn-hover: #E5E7EB;
+      --accent: #E1141A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 18px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--page-bg);
+      color: var(--text-primary);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .topbar {
+      max-width: 1840px;
+      margin: 0 auto 22px;
+      padding: 14px 18px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .brand h1 { font-size: 15px; margin: 0; font-weight: 600; }
+    .brand p { font-size: 12.5px; margin: 0; color: var(--text-muted); }
+    .brand a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .brand a:hover { text-decoration: underline; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tabs {
+      display: inline-flex;
+      background: var(--btn-bg);
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .tabs button {
+      background: transparent;
+      color: var(--text-primary);
+      border: none;
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tabs button:hover:not(.active) {
+      background: var(--btn-hover);
+    }
+    .tabs button.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .grid {
+      max-width: 1840px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(300px, 896px);
+      justify-content: center;
+      gap: 28px;
+    }
+    .grid.split {
+      grid-template-columns: repeat(auto-fit, minmax(340px, 896px));
+    }
+    .gh-frame {
+      width: 100%;
+      max-width: 896px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .gh-dark {
+      background: #0D1117;
+      color: #E6EDF3;
+      border: 1px solid #30363D;
+    }
+    .gh-light {
+      background: #FFFFFF;
+      color: #1F2328;
+      border: 1px solid #D0D7DE;
+    }
+    .gh-bar {
+      padding: 12px 18px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gh-dark .gh-bar { border-bottom: 1px solid #30363D; color: #8B949E; }
+    .gh-light .gh-bar { border-bottom: 1px solid #D0D7DE; color: #656D76; }
+    .gh-dark .gh-bar strong { color: #E6EDF3; }
+    .gh-light .gh-bar strong { color: #1F2328; }
+    .mode-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      opacity: 0.85;
+    }
+    .gh-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .row { width: 100%; }
+    .pair { display: flex; justify-content: space-between; gap: 2%; }
+    .links { display: flex; justify-content: space-between; gap: 2.6%; }
+    .w-full { width: 100%; display: block; }
+    .w-half { width: 49%; display: block; }
+    .w-quarter { width: 23%; display: block; }
+    a { text-decoration: none; }
+    a img { width: 100%; display: block; }
+    .hidden { display: none; }
+    @media (max-width: 640px) {
+      .gh-body { padding: 14px; gap: 10px; }
+      .topbar { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>NIHAL — GitHub Profile Showcase</h1>
+      <p>Full stack developer · <a href="https://github.com/Nihal-33" target="_blank" rel="noreferrer">@Nihal-33</a></p>
+    </div>
+    <div class="controls">
+      <div class="tabs" role="group" aria-label="Theme mode">
+        <button data-mode="dark" onclick="setMode('dark')">&#x1F319; Dark</button>
+        <button data-mode="light" onclick="setMode('light')">&#x2600;&#xFE0F; Light</button>
+        <button data-mode="both" onclick="setMode('both')">&#x21C4; Side by Side</button>
+        <button data-mode="auto" onclick="setMode('auto')">Auto</button>
+      </div>
+    </div>
+  </header>
+  <main class="grid" id="grid">
+    <div id="col-dark">
+    <section class="gh-frame gh-dark">
+      <div class="gh-bar">
+        <span>Nihal-33 / <strong>README.md</strong></span>
+        <span class="mode-pill">DARK MODE</span>
+      </div>
+      <div class="gh-body">
+        <div class="row"><img class="w-full" src="./profile/cards/header-dark.svg" alt="Header" /></div>
+        <div class="row"><img class="w-full" src="./profile/cards/about-dark.svg" alt="About" /></div>
+        <div class="row"><img class="w-full" src="./profile/cards/stack-dark.svg" alt="Stack" /></div>
+        <div class="row pair">
+          <img class="w-half" src="./profile/cards/stats-dark.svg" alt="Stats" />
+          <img class="w-half" src="./profile/cards/languages-dark.svg" alt="Languages" />
+        </div>
+        <div class="row"><img class="w-full" src="./profile/cards/streak-dark.svg" alt="Streak" /></div>
+        <div class="row"><img class="w-full" src="./profile/cards/projects-heading-dark.svg" alt="Projects" /></div>
+        <div class="row pair">
+          <a class="w-half" href="https://doctor-appointment-booking-portal.vercel.app/" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/project-1-dark.svg" alt="doctor-appointment-portal" /></a>
+          <a class="w-half" href="https://patanjali-billing-software.vercel.app/" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/project-2-dark.svg" alt="patanjali-billing-pos" /></a>
+        </div>
+        <div class="row pair">
+          <a class="w-half" href="https://virelith-edu.vercel.app/" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/project-3-dark.svg" alt="virelith-edu" /></a>
+          <a class="w-half" href="https://nihal-portfolio.vercel.app" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/project-4-dark.svg" alt="nihal-portfolio" /></a>
+        </div>
+        <div class="row links">
+          <a class="w-quarter" href="https://nihal-portfolio.vercel.app" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/link-1-dark.svg" alt="Portfolio" /></a><a class="w-quarter" href="https://github.com/Nihal-33" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/link-2-dark.svg" alt="GitHub" /></a><a class="w-quarter" href="https://www.linkedin.com/in/nihal-jaiswal-0134573a8/" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/link-3-dark.svg" alt="LinkedIn" /></a><a class="w-quarter" href="mailto:nihaljaiswal397@gmail.com" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/link-4-dark.svg" alt="Email" /></a>
+        </div>
+        <div class="row"><img class="w-full" src="./profile/cards/footer-dark.svg" alt="Footer" /></div>
+      </div>
+    </section>
+  </div>
+    <div id="col-light">
+    <section class="gh-frame gh-light">
+      <div class="gh-bar">
+        <span>Nihal-33 / <strong>README.md</strong></span>
+        <span class="mode-pill">LIGHT MODE</span>
+      </div>
+      <div class="gh-body">
+        <div class="row"><img class="w-full" src="./profile/cards/header-light.svg" alt="Header" /></div>
+        <div class="row"><img class="w-full" src="./profile/cards/about-light.svg" alt="About" /></div>
+        <div class="row"><img class="w-full" src="./profile/cards/stack-light.svg" alt="Stack" /></div>
+        <div class="row pair">
+          <img class="w-half" src="./profile/cards/stats-light.svg" alt="Stats" />
+          <img class="w-half" src="./profile/cards/languages-light.svg" alt="Languages" />
+        </div>
+        <div class="row"><img class="w-full" src="./profile/cards/streak-light.svg" alt="Streak" /></div>
+        <div class="row"><img class="w-full" src="./profile/cards/projects-heading-light.svg" alt="Projects" /></div>
+        <div class="row pair">
+          <a class="w-half" href="https://doctor-appointment-booking-portal.vercel.app/" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/project-1-light.svg" alt="doctor-appointment-portal" /></a>
+          <a class="w-half" href="https://patanjali-billing-software.vercel.app/" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/project-2-light.svg" alt="patanjali-billing-pos" /></a>
+        </div>
+        <div class="row pair">
+          <a class="w-half" href="https://virelith-edu.vercel.app/" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/project-3-light.svg" alt="virelith-edu" /></a>
+          <a class="w-half" href="https://nihal-portfolio.vercel.app" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/project-4-light.svg" alt="nihal-portfolio" /></a>
+        </div>
+        <div class="row links">
+          <a class="w-quarter" href="https://nihal-portfolio.vercel.app" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/link-1-light.svg" alt="Portfolio" /></a><a class="w-quarter" href="https://github.com/Nihal-33" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/link-2-light.svg" alt="GitHub" /></a><a class="w-quarter" href="https://www.linkedin.com/in/nihal-jaiswal-0134573a8/" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/link-3-light.svg" alt="LinkedIn" /></a><a class="w-quarter" href="mailto:nihaljaiswal397@gmail.com" target="_blank" rel="noreferrer"><img class="w-full" src="./profile/cards/link-4-light.svg" alt="Email" /></a>
+        </div>
+        <div class="row"><img class="w-full" src="./profile/cards/footer-light.svg" alt="Footer" /></div>
+      </div>
+    </section>
+  </div>
+  </main>
+  <script>
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyMode(mode) {
+      const resolved = mode === 'auto' ? (media.matches ? 'dark' : 'light') : mode;
+      const pageTheme = resolved === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', pageTheme);
+
+      const grid = document.getElementById('grid');
+      grid.classList.toggle('split', mode === 'both');
+
+      document.getElementById('col-dark').classList.toggle('hidden', resolved === 'light');
+      document.getElementById('col-light').classList.toggle('hidden', resolved === 'dark');
+
+      document.querySelectorAll('.tabs button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+    }
+    function setMode(mode) {
+      try { localStorage.setItem('profile-theme-mode', mode); } catch {}
+      applyMode(mode);
+    }
+    media.addEventListener('change', () => {
+      let saved = 'dark';
+      try { saved = localStorage.getItem('profile-theme-mode') || 'dark'; } catch {}
+      if (saved === 'auto') applyMode('auto');
+    });
+    let initial = 'dark';
+    try { initial = localStorage.getItem('profile-theme-mode') || 'dark'; } catch {}
+    applyMode(initial);
+  </script>
+</body>
+</html>

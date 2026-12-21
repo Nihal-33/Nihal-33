@@ -5,6 +5,7 @@ import { THEMES } from './lib/palette.mjs';
 import { buildPortraitGrid, buildSimplePhotoDataUri } from './lib/portrait.mjs';
 import { computeStreaks, loadGithubData } from './lib/data.mjs';
 import { escapeXml } from './lib/font.mjs';
+import { buildShowcaseHtml } from './lib/site.mjs';
 import {
   renderAboutCard,
   renderFooterCard,
@@ -145,8 +146,9 @@ async function main() {
 
   await Promise.all(jobs);
   await fs.writeFile(path.join(rootDir, 'README.md'), buildReadme(config), 'utf8');
+  await fs.writeFile(path.join(rootDir, 'index.html'), buildShowcaseHtml(config, './profile/cards'), 'utf8');
 
-  console.log(`Rendered ${jobs.length} SVG cards (${data.isSampleData ? 'sample data' : 'live GitHub data'}) and updated README.md`);
+  console.log(`Rendered ${jobs.length} SVG cards (${data.isSampleData ? 'sample data' : 'live GitHub data'}), README.md, and index.html`);
 }
 
 main().catch((err) => {
